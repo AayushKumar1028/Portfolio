@@ -1,22 +1,24 @@
 {
   "name": "portfolio",
   "private": true,
-  "version": "2.0.0",
-  "description": "Aayush Kumar — static portfolio built with HTML, Tailwind CSS and vanilla JS.",
+  "version": "4.0.0",
+  "description": "Aayush Kumar — portfolio: a dark, high-contrast home page with interactive project previews, four case studies, hand-written CSS, a small vanilla JavaScript core and a lazy-loaded motion layer.",
   "type": "module",
   "scripts": {
-    "css": "tailwindcss -i src/styles.css -o dist/styles.css --minify && tailwindcss -i src/styles.css -o styles.css --minify",
-    "build": "node build.js && npm run css",
-    "build:domain": "node build.js --url=https://aayushkumar.ca --base=portfolio && npm run css",
+    "build": "node build.js",
+    "build:domain": "node build.js --url=https://aayushkumar.ca --base=portfolio",
     "deploy:zip": "npm run build:domain && node scripts/package-deploy.mjs",
-    "build:dev": "node build.js && tailwindcss -i src/styles.css -o dist/styles.css && tailwindcss -i src/styles.css -o styles.css",
     "verify:deploy": "node scripts/verify-deploy.mjs",
     "test": "node --test test/content.test.mjs",
-    "watch:css": "tailwindcss -i src/styles.css -o dist/styles.css --watch",
-    "serve": "npx --yes serve dist"
+    "serve": "node scripts/serve.mjs",
+    "vendor:motion": "node scripts/vendor-motion.mjs"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.3.3",
-    "tailwindcss": "^4.3.3"
+    "@barba/core": "2.10.3",
+    "esbuild": "0.28.2",
+    "gsap": "3.15.1",
+    "lenis": "1.3.19",
+    "motion": "15.0.3",
+    "three": "0.188.0"
   }
 }

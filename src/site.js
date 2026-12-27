@@ -1,24 +1,24 @@
-/* Public site facts. Single source of truth for the values JavaScript needs.
-   The pages hardcode the same strings in their markup, so if you change
-   something here, change it there too — see the README. */
+/* Public site facts used by JavaScript. The same values appear in index.html,
+   which is static markup and cannot import them — change both together. */
 export const SITE = {
-  name: "Aayush Kumar",
-  first: "Aayush",
-  last: "Kumar",
-  handle: "aayush",
-  host: "portfolio",
-  location: "Brampton, Canada",
-  city: "Brampton",
-  region: "Ontario, Canada",
   email: "kumarkids.aayush@gmail.com",
   githubUser: "AayushKumar1028",
-  githubUrl: "https://github.com/AayushKumar1028",
-  githubReposUrl: "https://github.com/AayushKumar1028?tab=repositories",
+  themeKey: "aayush:theme",
 };
 
-/* Primary navigation, mirrored in the markup of every page. */
-export const NAV = [
-  { href: "/", num: 1, label: "home" },
-  { href: "/projects", num: 2, label: "projects" },
-  { href: "/about", num: 3, label: "about" },
-];
+/* Snapshot of github.com/AayushKumar1028 taken from the public GitHub API on
+   2026-12-26. The page renders these values statically; src/app.js replaces
+   them only when a fresh request succeeds. Regenerate after a big change to
+   the account, so visitors whose request fails do not see stale figures.
+
+   `languages` counts named primary languages only: two of the twelve
+   repositories (an empty one and a fork) report no language, so the figure is
+   5, not GitHub's "unspecified" bucket + 5. */
+export const SNAPSHOT = {
+  takenOn: "2026-12-26",
+  repos: 12,
+  stars: 2,
+  followers: 2,
+  languages: 5,
+  lastPush: "2026-12-25T01:28:32Z",
+};

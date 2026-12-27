@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#08090b" />
+    <!-- Runs before first paint: flags JavaScript support and applies the saved
+         light theme. The storage key is shared with src/site.js. -->
+    <script src="../src/theme.js"></script>
+    <link rel="icon" type="image/svg+xml" href="../static/favicon.svg" />
+    <link rel="preload" href="../static/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../static/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+
+    <title>Proxima-AI — A self-hosted, zero-API-key productivity engine — Aayush Kumar</title>
+    <meta name="description" content="Proxima-AI is a self-hosted, zero-API-key AI productivity engine: a FastAPI + Playwright + Ollama backend, an always-live PWA and a Tauri v2 desktop app." />
+    <meta name="author" content="Aayush Kumar" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="__SITE_URL__/work/proxima-ai" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Aayush Kumar" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:title" content="Proxima-AI — Aayush Kumar" />
+    <meta property="og:description" content="Proxima-AI is a self-hosted, zero-API-key AI productivity engine: a FastAPI + Playwright + Ollama backend, an always-live PWA and a Tauri v2 desktop app." />
+    <meta property="og:url" content="__SITE_URL__/work/proxima-ai" />
+    <meta property="og:image" content="__SITE_URL__/static/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Aayush Kumar — I build software. Then I ship it." />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Proxima-AI — Aayush Kumar" />
+    <meta name="twitter:description" content="Proxima-AI is a self-hosted, zero-API-key AI productivity engine: a FastAPI + Playwright + Ollama backend, an always-live PWA and a Tauri v2 desktop app." />
+    <meta name="twitter:image" content="__SITE_URL__/static/og-image.png" />
+  </head>
+
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div data-barba="wrapper">
+      <div class="page" data-barba="container" data-barba-namespace="case" id="page">
+        <header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../#top" data-barba-prevent>
+      <span class="brand__mark" aria-hidden="true">
+  <svg viewBox="0 0 32 32" focusable="false">
+    <circle cx="16" cy="16" r="7.4" fill="none" stroke="currentColor" stroke-width="2" />
+    <ellipse cx="16" cy="16" rx="13" ry="5" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(-28 16 16)" />
+    <circle cx="16" cy="16" r="2.6" fill="currentColor" />
+    <circle class="mark__accent" cx="25.4" cy="6.8" r="2.3" />
+  </svg>
+</span>
+      <span class="brand__text">
+        <span class="brand__name">Aayush Kumar</span>
+        <span class="brand__role">Developer · Brampton, ON</span>
+      </span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary" data-nav>
+      <ul class="primary-nav__list">
+        <li><a href="../#work" data-barba-prevent>Work</a></li>
+        <li><a href="../#about" data-barba-prevent>About</a></li>
+        <li><a href="../#stack" data-barba-prevent>Stack</a></li>
+        <li><a href="../#contact" data-barba-prevent>Contact</a></li>
+      </ul>
+      <a class="btn btn--accent btn--sm primary-nav__cta" href="mailto:kumarkids.aayush@gmail.com" data-press>Email me</a>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="header-gh" href="https://github.com/AayushKumar1028">GitHub <span aria-hidden="true">↗</span></a>
+      <button type="button" class="icon-btn theme-toggle" data-theme-toggle data-press aria-label="Switch to light theme" title="Switch to light theme">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" />
+          <path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M5.2 18.8l1.6-1.6M17.2 6.8l1.6-1.6" />
+        </svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.8 13.2A8.4 8.4 0 1 1 10.8 3.2a6.6 6.6 0 0 0 10 10Z" />
+        </svg>
+      </button>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+        <main id="main" tabindex="-1">
+          <article class="case">
+            <header class="case__hero" data-parallax-scope>
+              <div class="wrap">
+                <p class="case__crumb"><a href="../#work" data-barba-prevent>Work</a><span aria-hidden="true">/</span><span>Proxima-AI</span></p>
+                <div class="case__heroGrid">
+                  <div class="case__intro">
+                    <p class="kicker">AI engine · Self-hosted · v1.5.1</p>
+                    <h1>Proxima-AI</h1>
+                    <p class="case__lead">One calm chat for slide decks, study kits, 3D-printable parts, research and website rewrites — with a web PWA and a Tauri v2 desktop app.</p>
+                    <div class="hero__actions">
+            <a class="btn btn--accent" href="https://github.com/AayushKumar1028/Proxima-AI" data-press>Source on GitHub <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--line" href="https://github.com/AayushKumar1028/Proxima-AI/releases" data-press>Releases <span aria-hidden="true">↗</span></a>
+                    </div>
+                  </div>
+                  <dl class="case__facts">
+          <div>
+            <dt>Stack</dt>
+            <dd>JavaScript · Python · FastAPI · Playwright · Ollama · Tauri v2</dd>
+          </div>
+          <div>
+            <dt>License</dt>
+            <dd>MIT</dd>
+          </div>
+          <div>
+            <dt>Release</dt>
+            <dd>v1.5.1 · Dec 24, 2026 · 7 downloadable assets</dd>
+          </div>
+          <div>
+            <dt>Activity</dt>
+            <dd>Updated Dec 25, 2026 — the most recent push on the account</dd>
+          </div>
+                  </dl>
+                </div>
+              </div>
+            </header>
+
+            <section class="case__preview wrap" aria-label="Interactive preview">
+              <div class="case__figure" data-reveal data-spring>
+                <div class="preview preview--wide" data-preview="proxima">
+                  <p class="preview__fallback">Interactive Proxima-AI preview · needs JavaScript.</p>
+                </div>
+              </div>
+              <p class="case__note">Interface preview based on the README’s route badges and workbench. It is not a screenshot of Proxima-AI.</p>
+            </section>
+
+            <div class="wrap case__body">
+        <section class="case__section" data-reveal>
+          <h2>What it does</h2>
+            <ul class="case__list">
+              <li>Unified chat with Markdown, KaTeX math, Mermaid diagrams, charts and copyable code blocks</li>
+              <li>Live workbench with tabs for HTML, SVG, Markdown, OpenSCAD, Python, STL and PowerPoint — preview, code editor, console and version diffs</li>
+              <li>Study kits with flashcards, graded quizzes and saved progress</li>
+              <li>PowerPoint decks with four themes and six layouts, built locally or on the host</li>
+              <li>Local-first parametric 3D CAD: OpenSCAD compiled to STL in a Web Worker, with a rotatable 3D preview</li>
+              <li>“Hey Prox” wake word, noise filtering and voice barge-in</li>
+              <li>Autonomous mission mode with Observe Only, Assist and Auto-Pilot safety levels</li>
+              <li>Website rewriter for local files, with backup and save controls</li>
+            </ul>
+        </section>
+
+        <section class="case__section" data-reveal>
+          <h2>Two modes, one app</h2>
+            <p><strong>Web mode</strong> is a LAN-hosted PWA. Requests go through a Playwright browser worker pool: free guest workers first (ChatGPT, Microsoft Copilot, Perplexity), then providers with a saved session (Gemini, Claude, GitHub Copilot), with local Ollama as the final fallback. <code>AGENTS.md</code>, matching skill playbooks, the MCP server list and <code>MEMORY.md</code> are injected into every prompt.</p>
+            <p><strong>Desktop mode</strong> is a Tauri v2 app with a strict category router, local workers and a mandatory Ollama QA pass. Every assistant message shows its chosen route as a monospace badge — <code>CODE · COPILOT</code>, <code>CAD · OPENSCAD</code>, <code>RESEARCH · PERPLEXITY</code>. A three-step onboarding wizard covers first launch; Settings holds providers, routing, voice and connection.</p>
+            <p>Two saved backend URLs keep the desktop app reachable away from home: a primary LAN address and a Tailscale fallback. The header badge reads <code>HOME LAN</code>, <code>TAILSCALE</code> or <code>OFFLINE</code>, and an offline banner offers Retry and Work Locally instead of an error loop.</p>
+        </section>
+
+              <aside class="case__aside" data-reveal>
+                <h2>Run it</h2>
+                <p>Start the backend with <code>./start.sh</code>; it listens on <code>0.0.0.0:8000</code>. Open that address from another device on the LAN or over Tailscale. Web mode needs zero API keys, and the default Ollama model is <code>llama3.2:3b</code>.</p><p>Desktop updates are signed and never install silently: the toast shows the new version and release notes with <em>Update &amp; Restart</em> or <em>Later</em>.</p>
+              </aside>
+
+              <section class="case__section case__section--status" data-reveal>
+                <h2>Status</h2>
+                <p>v1.5.1 released December 24, 2026 with 7 downloadable assets. The web app, desktop app and backend all report version 1.5.1. MIT licensed; last push December 25, 2026.</p>
+              </section>
+            </div>
+
+            <nav class="case-nav" aria-label="More case studies">
+              <div class="wrap case-nav__inner">
+                <a class="case-nav__link case-nav__link--prev" href="gramchat">
+                  <span class="case-nav__dir">Previous</span>
+                  <span class="case-nav__name">GramChat</span>
+                </a>
+                <a class="case-nav__all" href="../#work" data-barba-prevent>All work <span aria-hidden="true">↗</span></a>
+                <a class="case-nav__link case-nav__link--next" href="orrery">
+                  <span class="case-nav__dir">Next</span>
+                  <span class="case-nav__name">Orrery</span>
+                </a>
+              </div>
+            </nav>
+          </article>
+        </main>
+
+        <footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <span class="brand__mark" aria-hidden="true">
+  <svg viewBox="0 0 32 32" focusable="false">
+    <circle cx="16" cy="16" r="7.4" fill="none" stroke="currentColor" stroke-width="2" />
+    <ellipse cx="16" cy="16" rx="13" ry="5" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(-28 16 16)" />
+    <circle cx="16" cy="16" r="2.6" fill="currentColor" />
+    <circle class="mark__accent" cx="25.4" cy="6.8" r="2.3" />
+  </svg>
+</span>
+        <div>
+          <p class="site-footer__name">Aayush Kumar</p>
+          <p class="site-footer__tag">Developer · Brampton, Canada</p>
+        </div>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="site-footer__links">
+          <li><a href="../#work" data-barba-prevent>Work</a></li>
+          <li><a href="../#about" data-barba-prevent>About</a></li>
+          <li><a href="../#stack" data-barba-prevent>Stack</a></li>
+          <li><a href="../#contact" data-barba-prevent>Contact</a></li>
+          <li><a href="https://github.com/AayushKumar1028">GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a href="mailto:kumarkids.aayush@gmail.com">Email</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <details class="colophon">
+      <summary>About this site</summary>
+      <div class="colophon__body">
+        <p>
+          Hand-written HTML, one stylesheet and small vanilla ES modules. Motion is an optional, lazy layer: Three.js
+          runs the hero orrery, GSAP + ScrollTrigger handles reveals and parallax, Motion powers hover springs and the
+          filter layout transitions, Lenis smooths wheel scrolling and Barba.js transitions between case studies. Each
+          loads on demand, only on devices that can use it, and every effect has a static fallback. Space Grotesk and
+          JetBrains Mono are self-hosted; no trackers, no analytics, no third-party scripts.
+        </p>
+        <p>
+          The GitHub figures and project dates come from the public GitHub API, read in your browser and cached for five
+          minutes. If GitHub cannot be reached, the page keeps its built-in snapshot from December 26, 2026.
+        </p>
+      </div>
+    </details>
+
+    <div class="site-footer__bottom">
+      <p>© <span data-year>2026</span> Aayush Kumar · Brampton, Canada</p>
+      <p>Hand-written HTML, CSS and JavaScript · No frameworks</p>
+      <a class="back-top" href="#top" data-barba-prevent>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+      </div>
+    </div>
+
+    <script type="module" src="../src/app.js"></script>
+  </body>
+</html>
