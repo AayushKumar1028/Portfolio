@@ -2,20 +2,32 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://aayushkumar.ca/portfolio/</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://aayushkumar.ca/portfolio/projects</loc>
-    <lastmod>2026-09-22</lastmod>
-    <changefreq>daily</changefreq>
+    <loc>https://aayushkumar.ca/portfolio/work/gramchat</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aayushkumar.ca/portfolio/about</loc>
-    <lastmod>2026-09-22</lastmod>
+    <loc>https://aayushkumar.ca/portfolio/work/proxima-ai</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aayushkumar.ca/portfolio/work/orrery</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aayushkumar.ca/portfolio/work/first-person-shooter</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

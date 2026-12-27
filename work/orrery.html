@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#08090b" />
+    <!-- Runs before first paint: flags JavaScript support and applies the saved
+         light theme. The storage key is shared with src/site.js. -->
+    <script src="../src/theme.js"></script>
+    <link rel="icon" type="image/svg+xml" href="../static/favicon.svg" />
+    <link rel="preload" href="../static/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../static/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+
+    <title>Orrery — A 2D solar-system simulator in Python — Aayush Kumar</title>
+    <meta name="description" content="Orrery is a minimalist 2D solar-system simulator in Python: six real planetary systems, Kepler-solved orbits and procedurally generated art." />
+    <meta name="author" content="Aayush Kumar" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="__SITE_URL__/work/orrery" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Aayush Kumar" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:title" content="Orrery — Aayush Kumar" />
+    <meta property="og:description" content="Orrery is a minimalist 2D solar-system simulator in Python: six real planetary systems, Kepler-solved orbits and procedurally generated art." />
+    <meta property="og:url" content="__SITE_URL__/work/orrery" />
+    <meta property="og:image" content="__SITE_URL__/static/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Aayush Kumar — I build software. Then I ship it." />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Orrery — Aayush Kumar" />
+    <meta name="twitter:description" content="Orrery is a minimalist 2D solar-system simulator in Python: six real planetary systems, Kepler-solved orbits and procedurally generated art." />
+    <meta name="twitter:image" content="__SITE_URL__/static/og-image.png" />
+  </head>
+
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div data-barba="wrapper">
+      <div class="page" data-barba="container" data-barba-namespace="case" id="page">
+        <header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../#top" data-barba-prevent>
+      <span class="brand__mark" aria-hidden="true">
+  <svg viewBox="0 0 32 32" focusable="false">
+    <circle cx="16" cy="16" r="7.4" fill="none" stroke="currentColor" stroke-width="2" />
+    <ellipse cx="16" cy="16" rx="13" ry="5" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(-28 16 16)" />
+    <circle cx="16" cy="16" r="2.6" fill="currentColor" />
+    <circle class="mark__accent" cx="25.4" cy="6.8" r="2.3" />
+  </svg>
+</span>
+      <span class="brand__text">
+        <span class="brand__name">Aayush Kumar</span>
+        <span class="brand__role">Developer · Brampton, ON</span>
+      </span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary" data-nav>
+      <ul class="primary-nav__list">
+        <li><a href="../#work" data-barba-prevent>Work</a></li>
+        <li><a href="../#about" data-barba-prevent>About</a></li>
+        <li><a href="../#stack" data-barba-prevent>Stack</a></li>
+        <li><a href="../#contact" data-barba-prevent>Contact</a></li>
+      </ul>
+      <a class="btn btn--accent btn--sm primary-nav__cta" href="mailto:kumarkids.aayush@gmail.com" data-press>Email me</a>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="header-gh" href="https://github.com/AayushKumar1028">GitHub <span aria-hidden="true">↗</span></a>
+      <button type="button" class="icon-btn theme-toggle" data-theme-toggle data-press aria-label="Switch to light theme" title="Switch to light theme">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" />
+          <path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M5.2 18.8l1.6-1.6M17.2 6.8l1.6-1.6" />
+        </svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.8 13.2A8.4 8.4 0 1 1 10.8 3.2a6.6 6.6 0 0 0 10 10Z" />
+        </svg>
+      </button>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+        <main id="main" tabindex="-1">
+          <article class="case">
+            <header class="case__hero" data-parallax-scope>
+              <div class="wrap">
+                <p class="case__crumb"><a href="../#work" data-barba-prevent>Work</a><span aria-hidden="true">/</span><span>Orrery</span></p>
+                <div class="case__heroGrid">
+                  <div class="case__intro">
+                    <p class="kicker">Simulation · Python · pygame-ce</p>
+                    <h1>Orrery</h1>
+                    <p class="case__lead">A minimalist 2D solar-system simulator in Python. Six real planetary systems, smooth pan, zoom and rotation, selectable bodies with data cards, and procedurally generated art — no image, texture or font assets.</p>
+                    <div class="hero__actions">
+            <a class="btn btn--accent" href="https://github.com/AayushKumar1028/Solar-System-Simulator" data-press>Source on GitHub <span aria-hidden="true">↗</span></a>
+                    </div>
+                  </div>
+                  <dl class="case__facts">
+          <div>
+            <dt>Repo</dt>
+            <dd>Solar-System-Simulator</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>Python 3.10+ · pygame-ce</dd>
+          </div>
+          <div>
+            <dt>Systems</dt>
+            <dd>Six: Solar System, Alpha Centauri, Proxima Centauri, TRAPPIST-1, Kepler-90, 55 Cancri</dd>
+          </div>
+          <div>
+            <dt>Art</dt>
+            <dd>Fully procedural — no image, texture or font files</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>Source on GitHub · updated Dec 4, 2026</dd>
+          </div>
+                  </dl>
+                </div>
+              </div>
+            </header>
+
+            <section class="case__preview wrap" aria-label="Interactive preview">
+              <div class="case__figure" data-reveal data-spring>
+                <div class="preview preview--wide" data-preview="orrery">
+                  <p class="preview__fallback">Interactive Orrery preview · needs JavaScript.</p>
+                </div>
+              </div>
+              <p class="case__note">A small 2D canvas version written for this page, using the same six systems and rounded published values. The project itself is a Python and pygame-ce desktop program.</p>
+            </section>
+
+            <div class="wrap case__body">
+        <section class="case__section" data-reveal>
+          <h2>Six systems</h2>
+            <dl class="case__systems">
+            <div><dt>Solar System</dt><dd>Sun, 8 planets, Pluto, 18 moons, asteroid and Kuiper belts</dd></div>
+            <div><dt>Alpha Centauri</dt><dd>G2V + K1V binary with two disputed planet candidates</dd></div>
+            <div><dt>Proxima Centauri</dt><dd>M5.5Ve flare star, planets d, b and c</dd></div>
+            <div><dt>TRAPPIST-1</dt><dd>Ultracool dwarf with seven terrestrial planets</dd></div>
+            <div><dt>Kepler-90</dt><dd>Eight planets, including the machine-learning discovery Kepler-90 i</dd></div>
+            <div><dt>55 Cancri</dt><dd>Orange subgiant with a lava super-Earth and three gas giants</dd></div>
+            </dl>
+            <p>Switch systems with the on-screen tabs or keys <code>1</code>–<code>6</code>.</p>
+        </section>
+
+        <section class="case__section" data-reveal>
+          <h2>How the model works</h2>
+            <p>The view is a stylised, compressed top-down orrery: on-screen orbital radii follow a power-law compression, so the inner and outer system stay legible together. Real semi-major axes are shown in the info card; the drawing is not to scale.</p>
+            <p>Orbits use real semi-major axes, eccentricities and periods, solved with Kepler’s equation, so relative orbital speeds are faithful. Bodies are treated as massless test particles on fixed ellipses — there is no N-body simulation. Radius, mass, temperature and period figures are rounded from published values, and Alpha Centauri Ab/Bb and Proxima c are flagged as unconfirmed or candidate planets.</p>
+            <p>Moons orbit at exaggerated, screen-relative distances with time-compressed periods — roughly six seconds to a minute — so their speed order is preserved without blurring. Every planet surface, moon, star glow, ring band, asteroid and background star is generated from seeded arrays at startup.</p>
+        </section>
+
+        <section class="case__section" data-reveal>
+          <h2>Controls</h2>
+            <ul class="case__controls">
+            <li><kbd>Drag</kbd> pan with momentum</li>
+            <li><kbd>Scroll</kbd> zoom toward the cursor</li>
+            <li><kbd>Right-drag</kbd> or <kbd>Q</kbd> / <kbd>E</kbd> rotate the view</li>
+            <li><kbd>Click</kbd> select a star, planet or moon</li>
+            <li><kbd>Double-click</kbd> or <kbd>Enter</kbd> focus and follow a body</li>
+            <li><kbd>Tab</kbd> cycle bodies · <kbd>Space</kbd> pause</li>
+            <li><kbd>[</kbd> <kbd>]</kbd> or the top slider set the time scale, 0.125× to 32× on a logarithmic track</li>
+            <li><kbd>O</kbd> / <kbd>L</kbd> orbits and labels · <kbd>R</kbd> / <kbd>Home</kbd> reset · <kbd>H</kbd> hide the interface · <kbd>Esc</kbd> deselect</li>
+            </ul>
+        </section>
+
+              <aside class="case__aside" data-reveal>
+                <h2>Run it</h2>
+                <p>The README’s run steps are <code>python -m pip install -r requirements.txt</code>, then <code>python main.py</code>. It needs Python 3.10+ and <code>pygame-ce</code>.</p>
+                <p>The public repository is still early. It holds the README, <code>requirements.txt</code> and a short <code>main.py</code> that imports a <code>simulator/</code> package — the README names <code>data.py</code>, <code>astro.py</code>, <code>scene.py</code>, <code>textures.py</code>, <code>render.py</code>, <code>camera.py</code>, <code>ui.py</code> and <code>style.py</code> — but that package is not in the repository yet, so <code>python main.py</code> stops at the import until it lands.</p>
+              </aside>
+
+              <section class="case__section case__section--status" data-reveal>
+                <h2>Status</h2>
+                <p>No GitHub release or live demo yet. The public repository is an early snapshot (<code>main.py</code>, <code>requirements.txt</code> and the README, last updated December 4, 2026) and does not include the <code>simulator/</code> package the program imports. The interactive preview on this page is a separate 2D canvas piece written for the site.</p>
+              </section>
+            </div>
+
+            <nav class="case-nav" aria-label="More case studies">
+              <div class="wrap case-nav__inner">
+                <a class="case-nav__link case-nav__link--prev" href="proxima-ai">
+                  <span class="case-nav__dir">Previous</span>
+                  <span class="case-nav__name">Proxima-AI</span>
+                </a>
+                <a class="case-nav__all" href="../#work" data-barba-prevent>All work <span aria-hidden="true">↗</span></a>
+                <a class="case-nav__link case-nav__link--next" href="first-person-shooter">
+                  <span class="case-nav__dir">Next</span>
+                  <span class="case-nav__name">First-Person-Shooter</span>
+                </a>
+              </div>
+            </nav>
+          </article>
+        </main>
+
+        <footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <span class="brand__mark" aria-hidden="true">
+  <svg viewBox="0 0 32 32" focusable="false">
+    <circle cx="16" cy="16" r="7.4" fill="none" stroke="currentColor" stroke-width="2" />
+    <ellipse cx="16" cy="16" rx="13" ry="5" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(-28 16 16)" />
+    <circle cx="16" cy="16" r="2.6" fill="currentColor" />
+    <circle class="mark__accent" cx="25.4" cy="6.8" r="2.3" />
+  </svg>
+</span>
+        <div>
+          <p class="site-footer__name">Aayush Kumar</p>
+          <p class="site-footer__tag">Developer · Brampton, Canada</p>
+        </div>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="site-footer__links">
+          <li><a href="../#work" data-barba-prevent>Work</a></li>
+          <li><a href="../#about" data-barba-prevent>About</a></li>
+          <li><a href="../#stack" data-barba-prevent>Stack</a></li>
+          <li><a href="../#contact" data-barba-prevent>Contact</a></li>
+          <li><a href="https://github.com/AayushKumar1028">GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a href="mailto:kumarkids.aayush@gmail.com">Email</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <details class="colophon">
+      <summary>About this site</summary>
+      <div class="colophon__body">
+        <p>
+          Hand-written HTML, one stylesheet and small vanilla ES modules. Motion is an optional, lazy layer: Three.js
+          runs the hero orrery, GSAP + ScrollTrigger handles reveals and parallax, Motion powers hover springs and the
+          filter layout transitions, Lenis smooths wheel scrolling and Barba.js transitions between case studies. Each
+          loads on demand, only on devices that can use it, and every effect has a static fallback. Space Grotesk and
+          JetBrains Mono are self-hosted; no trackers, no analytics, no third-party scripts.
+        </p>
+        <p>
+          The GitHub figures and project dates come from the public GitHub API, read in your browser and cached for five
+          minutes. If GitHub cannot be reached, the page keeps its built-in snapshot from December 26, 2026.
+        </p>
+      </div>
+    </details>
+
+    <div class="site-footer__bottom">
+      <p>© <span data-year>2026</span> Aayush Kumar · Brampton, Canada</p>
+      <p>Hand-written HTML, CSS and JavaScript · No frameworks</p>
+      <a class="back-top" href="#top" data-barba-prevent>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+      </div>
+    </div>
+
+    <script type="module" src="../src/app.js"></script>
+  </body>
+</html>

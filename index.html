@@ -1,40 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#060a10" />
-    <!-- Runs before first paint. It flags that JavaScript is available — so the
-         scroll-reveal styles only hide their targets when something can reveal
-         them again — and applies the saved theme, so a light-mode visitor never
-         sees a flash of the dark palette. The storage key is shared with
-         src/app.js; keep the two in sync. -->
-    <script>
-      document.documentElement.classList.add("js");
-      try {
-        if (localStorage.getItem("portfolio:theme") === "light") {
-          document.documentElement.dataset.theme = "light";
-          document.querySelector('meta[name="theme-color"]').content = "#f4f7fb";
-        }
-      } catch (error) {
-        /* storage blocked, as in private mode — dark is the default */
-      }
-    </script>
+    <meta name="theme-color" content="#08090b" />
+    <!-- Runs before first paint: flags JavaScript support and applies the saved
+         light theme. The storage key is shared with src/site.js. -->
+    <script src="src/theme.js"></script>
     <link rel="icon" type="image/svg+xml" href="static/favicon.svg" />
-    <link rel="apple-touch-icon" href="static/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="static/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="static/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
 
     <title>Aayush Kumar — Developer in Brampton, Canada</title>
     <meta
       name="description"
-      content="Aayush Kumar — developer based in Brampton, Canada. Projects read live from github.com/AayushKumar1028, in a terminal-inspired dark theme."
+      content="Aayush Kumar is a high-school developer in Brampton, Canada. Interactive previews of GramChat, Proxima-AI, Orrery and First-Person-Shooter — apps, AI tools, simulations and games, all public on GitHub."
     />
     <meta name="author" content="Aayush Kumar" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -43,23 +25,24 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Aayush Kumar" />
     <meta property="og:locale" content="en_CA" />
-    <meta property="og:title" content="Aayush Kumar — Developer in Brampton, Canada" />
+    <meta property="og:title" content="Aayush Kumar — I build software. Then I ship it." />
     <meta
       property="og:description"
-      content="Aayush Kumar — developer based in Brampton, Canada. Projects read live from github.com/AayushKumar1028, in a terminal-inspired dark theme."
+      content="High-school developer in Brampton, Canada. Interactive previews of GramChat, Proxima-AI, Orrery and First-Person-Shooter."
     />
     <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/static/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Aayush Kumar — I build software. Then I ship it. Developer in Brampton, Canada." />
 
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Aayush Kumar — Developer in Brampton, Canada" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Aayush Kumar — I build software. Then I ship it." />
     <meta
       name="twitter:description"
-      content="Aayush Kumar — developer based in Brampton, Canada. Projects read live from github.com/AayushKumar1028."
+      content="High-school developer in Brampton, Canada. Interactive previews of GramChat, Proxima-AI, Orrery and First-Person-Shooter."
     />
-
-    <!-- Search Console ownership proof. Paste the whole tag from the
-         "HTML tag" verification method here, deploy, then click Verify. -->
-    <!-- <meta name="google-site-verification" content="PASTE_YOUR_TOKEN_HERE" /> -->
+    <meta name="twitter:image" content="__SITE_URL__/static/og-image.png" />
 
     <script type="application/ld+json">
       {
@@ -72,22 +55,25 @@
             "givenName": "Aayush",
             "familyName": "Kumar",
             "jobTitle": "Developer",
+            "description": "High-school developer in Brampton, Canada, building apps, websites, games and AI tools.",
             "email": "mailto:kumarkids.aayush@gmail.com",
             "url": "__SITE_URL__/",
+            "image": "__SITE_URL__/static/og-image.png",
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Brampton",
               "addressRegion": "Ontario",
               "addressCountry": "CA"
             },
+            "knowsAbout": ["C#", "C++", "Python", "JavaScript", "HTML", "CSS", "Artificial Intelligence", "Robotics"],
             "sameAs": ["https://github.com/AayushKumar1028"]
           },
           {
             "@type": "WebSite",
             "@id": "__SITE_URL__/#website",
             "url": "__SITE_URL__/",
-            "name": "Aayush Kumar",
-            "description": "Portfolio of Aayush Kumar, a developer based in Brampton, Canada.",
+            "name": "Aayush Kumar — Portfolio",
+            "description": "Portfolio of Aayush Kumar, a high-school developer in Brampton, Canada.",
             "inLanguage": "en-CA",
             "publisher": { "@id": "__SITE_URL__/#person" }
           }
@@ -96,312 +82,779 @@
     </script>
   </head>
 
-  <body>
-    <div class="backdrop-glow"></div>
-    <div class="backdrop-grid"></div>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="fixed inset-x-0 top-0 z-50">
-      <div class="mx-auto max-w-shell px-3 pt-3 sm:px-5">
-        <nav class="topbar flex items-center gap-2 rounded-2xl px-3 py-2" aria-label="Primary">
-          <a href="./" class="flex min-w-0 items-center gap-2" aria-label="Aayush Kumar — home">
-            <svg class="brand-mark shrink-0" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
-              <defs>
-                <linearGradient id="navg" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#e879f9" />
-                  <stop offset=".45" stop-color="#a855f7" />
-                  <stop offset=".75" stop-color="#1793d1" />
-                  <stop offset="1" stop-color="#2ad4c4" />
-                </linearGradient>
-              </defs>
-              <path d="M16 3 28 27h-6.2L16 14.6 10.2 27H4z" fill="url(#navg)" />
-              <circle cx="16" cy="23.4" r="2.8" fill="var(--color-void)" />
-            </svg>
-            <span class="mono truncate text-xs font-bold text-ink sm:text-sm">
-              aayush<span class="text-cachy">@</span><span class="grad-text">portfolio</span>
-            </span>
-            <span class="mono hidden text-xs text-dim md:inline">:~$</span>
-          </a>
-
-          <div class="ml-auto flex items-center gap-1">
-            <a href="./" class="ws is-active" aria-current="page">
-              <span class="ws-num">1</span><span class="hidden sm:inline">home</span>
+    <div data-barba="wrapper">
+      <div class="page" data-barba="container" data-barba-namespace="home" id="page">
+        <header class="site-header">
+          <div class="wrap site-header__inner">
+            <a class="brand" href="#top">
+              <span class="brand__mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" focusable="false">
+                  <circle cx="16" cy="16" r="7.4" fill="none" stroke="currentColor" stroke-width="2" />
+                  <ellipse cx="16" cy="16" rx="13" ry="5" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(-28 16 16)" />
+                  <circle cx="16" cy="16" r="2.6" fill="currentColor" />
+                  <circle class="mark__accent" cx="25.4" cy="6.8" r="2.3" />
+                </svg>
+              </span>
+              <span class="brand__text">
+                <span class="brand__name">Aayush Kumar</span>
+                <span class="brand__role">Developer · Brampton, ON</span>
+              </span>
             </a>
-            <a href="projects" class="ws">
-              <span class="ws-num">2</span><span class="hidden sm:inline">projects</span>
-            </a>
-            <a href="about" class="ws">
-              <span class="ws-num">3</span><span class="hidden sm:inline">about</span>
-            </a>
-          </div>
 
-          <div class="ml-3 hidden items-center gap-2 border-l border-line pl-3 lg:flex">
-            <span class="mono text-xs text-muted" data-clock>—</span>
-            <span class="pill">CA</span>
-          </div>
+            <nav class="primary-nav" id="primary-nav" aria-label="Primary" data-nav>
+              <ul class="primary-nav__list">
+                <li><a href="#work">Work</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#stack">Stack</a></li>
+                <li><a href="#contact">Contact</a></li>
+              </ul>
+              <a class="btn btn--accent btn--sm primary-nav__cta" href="mailto:kumarkids.aayush@gmail.com" data-press>Email me</a>
+            </nav>
 
-          <button
-            type="button"
-            class="icon-btn ml-1"
-            data-theme-toggle
-            aria-pressed="false"
-            aria-label="Switch to light theme"
-            title="Switch to light theme"
-          >
-            <svg
-              class="icon-sun"
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="4.2" />
-              <path
-                d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M5.2 18.8l1.6-1.6M17.2 6.8l1.6-1.6"
-              />
-            </svg>
-            <svg
-              class="icon-moon"
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M20.8 13.2A8.4 8.4 0 1 1 10.8 3.2a6.6 6.6 0 0 0 10 10Z" />
-            </svg>
-          </button>
-        </nav>
-      </div>
-    </header>
-
-    <main class="pt-28 sm:pt-32">
-      <!-- ------------------------------------------------------------ hero -->
-      <section>
-        <div class="mx-auto max-w-shell px-3 sm:px-5">
-          <div class="grid gap-4 lg:grid-cols-3">
-            <article class="win win-static reveal p-6 sm:p-9 lg:col-span-2">
-              <p class="mono prompt text-xs text-muted">whoami</p>
-
-              <h1 class="mt-4 text-4xl leading-[1.05] font-bold tracking-tight sm:text-6xl">
-                <span class="grad-text">Aayush Kumar</span>
-              </h1>
-
-              <p class="mono mt-5 text-sm text-muted sm:text-base">
-                developer<span class="mx-2 text-dim">·</span>Brampton, Canada
-              </p>
-
-              <p class="mt-6 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-                A personal space for the things I build. The projects grid is read live from
-                the public GitHub API in your browser, so new repositories appear without a
-                rebuild — and there is no server behind any of it.
-              </p>
-
-              <div class="mt-8 flex flex-wrap gap-3">
-                <a href="projects" class="btn btn-primary">view projects</a>
-                <a href="about" class="btn btn-ghost">about &amp; contact</a>
-              </div>
-
-              <div class="mono mt-8 flex flex-wrap gap-2">
-                <span class="pill">Brampton, Canada</span>
-                <span class="pill">kumarkids.aayush@gmail.com</span>
-                <span class="pill">AayushKumar1028</span>
-              </div>
-            </article>
-
-            <!-- Live GitHub readout. Everything here is filled by src/app.js and
-                 shows an em dash until the request resolves. -->
-            <aside class="win win-static reveal flex flex-col p-5 lg:row-span-2">
-              <div class="flex items-center justify-between gap-3">
-                <p class="label">github api</p>
-                <span class="mono flex items-center gap-2 text-xs text-dim">
-                  <span class="live-dot" data-status-dot></span>
-                  <span data-status-text>connecting…</span>
-                </span>
-              </div>
-
-              <div class="mt-6 flex flex-col gap-5">
-                <div>
-                  <p class="label">public repos</p>
-                  <p class="mono grad-text mt-1 text-3xl font-bold" data-stat="repos">—</p>
-                  <p class="mono mt-1 text-xs text-dim" data-stat="reposSub"></p>
-                </div>
-                <div>
-                  <p class="label">total stars</p>
-                  <p class="mono mt-1 text-2xl font-bold text-ink" data-stat="stars">—</p>
-                  <p class="mono mt-1 text-xs text-dim" data-stat="starsSub"></p>
-                </div>
-                <div>
-                  <p class="label">last commit</p>
-                  <p class="mono mt-1 text-lg font-bold text-ink" data-stat="lastPush">—</p>
-                  <p class="mono mt-1 text-xs text-dim" data-stat="lastPushSub"></p>
-                </div>
-                <div>
-                  <p class="label">top language</p>
-                  <p class="mono mt-1 text-lg font-bold text-ink" data-stat="topLang">—</p>
-                  <p class="mono mt-1 text-xs text-dim" data-stat="topLangSub"></p>
-                </div>
-              </div>
-
-              <p class="mono tile-divider mt-6 pt-4 text-xs text-dim">
-                read from <span class="text-ink">api.github.com</span> in the browser — no server,
-                no build step to refresh it.
-              </p>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <!-- --------------------------------------------------------- marquee -->
-      <section class="mt-4 border-y border-line/70 bg-abyss/40 py-3">
-        <div class="marquee" data-marquee role="presentation">
-          <div class="marquee-track"></div>
-        </div>
-      </section>
-
-      <!-- --------------------------------------------------- selected work -->
-      <section class="pt-16 sm:pt-20">
-        <div class="mx-auto max-w-shell px-3 sm:px-5">
-          <div class="mb-6 flex items-end justify-between gap-4">
-            <div>
-              <p class="label">// selected work</p>
-              <h2 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
-                Latest from GitHub
-              </h2>
+            <div class="site-header__actions">
+              <a class="header-gh" href="https://github.com/AayushKumar1028">GitHub <span aria-hidden="true">↗</span></a>
+              <button
+                type="button"
+                class="icon-btn theme-toggle"
+                data-theme-toggle
+                data-press
+                aria-label="Switch to light theme"
+                title="Switch to light theme"
+              >
+                <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4.2" />
+                  <path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M5.2 18.8l1.6-1.6M17.2 6.8l1.6-1.6" />
+                </svg>
+                <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.8 13.2A8.4 8.4 0 1 1 10.8 3.2a6.6 6.6 0 0 0 10 10Z" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="nav-toggle"
+                data-nav-toggle
+                aria-expanded="false"
+                aria-controls="primary-nav"
+                aria-label="Open menu"
+              >
+                <span class="nav-toggle__bars" aria-hidden="true"></span>
+              </button>
             </div>
-            <a href="projects" class="mono shrink-0 text-xs text-cachy transition hover:text-cachy-light">
-              all projects →
-            </a>
           </div>
-
-          <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3" data-featured>
-            <div class="skel h-56"></div>
-            <div class="skel h-56"></div>
-            <div class="skel h-56"></div>
-          </div>
-
-          <p class="mono mt-4 text-xs text-dim" data-snapshot-note hidden></p>
-        </div>
-      </section>
-
-      <!-- ----------------------------------------------------------- stack -->
-      <section class="py-16 sm:py-20">
-        <div class="mx-auto max-w-shell px-3 sm:px-5">
-          <div class="mb-6">
-            <p class="label">// how it is built</p>
-            <h2 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Stack</h2>
-            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
-              Four static HTML files and one stylesheet. No backend, no framework and no
-              runtime dependencies — the only moving part is a single script that reads
-              GitHub directly from your browser.
-            </p>
-          </div>
-
-          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <article class="win reveal p-5">
-              <p class="label">markup</p>
-              <p class="mt-2 text-lg font-bold text-ink">HTML</p>
-              <p class="mt-2 text-sm leading-relaxed text-muted">
-                Every page is a real file, so the content exists before any script runs.
-              </p>
-            </article>
-            <article class="win reveal p-5">
-              <p class="label">styling</p>
-              <p class="mt-2 text-lg font-bold text-ink">Tailwind CSS</p>
-              <p class="mt-2 text-sm leading-relaxed text-muted">
-                Compiled to one stylesheet by the Tailwind CLI, with the palette as theme
-                tokens.
-              </p>
-            </article>
-            <article class="win reveal p-5">
-              <p class="label">behaviour</p>
-              <p class="mt-2 text-lg font-bold text-ink">Vanilla JS</p>
-              <p class="mt-2 text-sm leading-relaxed text-muted">
-                Small ES modules for the clock, the reveals, the projects grid and the
-                explain popups.
-              </p>
-            </article>
-            <article class="win reveal p-5">
-              <p class="label">data</p>
-              <p class="mt-2 text-lg font-bold text-ink">GitHub API</p>
-              <p class="mt-2 text-sm leading-relaxed text-muted">
-                Called from the browser and cached for five minutes, with a snapshot when
-                it cannot be reached.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="border-t border-line/70">
-      <div
-        class="mx-auto flex max-w-shell flex-col items-start justify-between gap-3 px-3 py-8 sm:flex-row sm:items-center sm:px-5"
-      >
-        <p class="mono text-xs text-dim">
-          aayush kumar <span class="text-hypr-violet">·</span> brampton, canada
-        </p>
-        <p class="mono text-xs text-dim">
-          © <span data-year>2026</span> <span class="text-hypr-pink">·</span> html + tailwind css +
-          vanilla js
-        </p>
-      </div>
-    </footer>
-
-    <!-- Filled in and opened by src/app.js when a repo card's "explain" button
-         is pressed. A native <dialog> so focus trapping, Esc-to-close and focus
-         restoration come from the browser rather than from script. -->
-    <dialog class="modal" data-explain-modal aria-labelledby="explain-title">
-      <article class="modal-panel">
-        <header class="flex items-start justify-between gap-4">
-          <div class="min-w-0">
-            <p class="label">// explain this project</p>
-            <h2
-              id="explain-title"
-              class="mono mt-2 text-lg font-bold break-words text-ink"
-              data-explain-title
-            >
-              —
-            </h2>
-          </div>
-
-          <button
-            type="button"
-            class="icon-btn shrink-0"
-            data-explain-close
-            aria-label="Close explanation"
-            title="Close explanation"
-          >
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path d="M6 6l12 12M18 6 6 18" />
-            </svg>
-          </button>
         </header>
 
-        <div class="mt-6 flex flex-col gap-5" data-explain-body></div>
+        <main id="main" tabindex="-1">
+          <!-- ------------------------------------------------------- hero -->
+          <section class="hero" data-parallax-scope aria-labelledby="hero-title">
+            <div class="wrap hero__grid">
+              <div class="hero__copy" data-parallax="0.04">
+                <p class="kicker"><span class="status-dot" aria-hidden="true"></span>Open to projects and questions</p>
+                <h1 id="hero-title">I build software.<br /><span class="accent">Then I ship it.</span></h1>
+                <p class="hero__lead">
+                  I’m Aayush Kumar, a high-school developer in Brampton, Ontario. I make apps, games, AI tools and
+                  websites — and all of them are public on GitHub.
+                </p>
+                <div class="hero__actions">
+                  <a class="btn btn--accent" href="#work" data-press>See the work <span aria-hidden="true">↓</span></a>
+                  <a class="btn btn--line" href="https://github.com/AayushKumar1028" data-press>GitHub <span aria-hidden="true">↗</span></a>
+                </div>
+                <dl class="hero__meta">
+                  <div>
+                    <dt>Building</dt>
+                    <dd>Proxima-AI, Orrery</dd>
+                  </div>
+                  <div>
+                    <dt>Learning</dt>
+                    <dd>AI, robotics with WPI-Lib</dd>
+                  </div>
+                  <div>
+                    <dt>Studying</dt>
+                    <dd>High school, Brampton</dd>
+                  </div>
+                </dl>
+              </div>
 
-        <div
-          class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line/70 pt-4"
-          data-explain-links
-        ></div>
-      </article>
-    </dialog>
+              <div class="hero__stage">
+                <!-- Static poster first, 3D second. motion/three-orrery.js fades
+                     the canvas in over this SVG only after its first frame is
+                     painted. Phones, low tier, reduced motion, a missing chunk
+                     or no WebGL simply keep the poster. -->
+                <figure class="orrery" data-orrery-stage data-state="poster" aria-labelledby="orrery-caption">
+                  <div class="orrery__view">
+                    <svg class="orrery__poster" viewBox="0 0 600 500" aria-hidden="true" focusable="false">
+                      <g class="orrery__tilt">
+                        <ellipse class="op" cx="300" cy="250" rx="404" ry="168" />
+                        <ellipse class="op" cx="300" cy="250" rx="356" ry="148" />
+                        <ellipse class="op" cx="300" cy="250" rx="302" ry="125" />
+                        <ellipse class="op" cx="300" cy="250" rx="240" ry="100" />
+                        <ellipse class="op" cx="300" cy="250" rx="188" ry="78" />
+                        <ellipse class="op" cx="300" cy="250" rx="130" ry="54" />
+                        <ellipse class="op" cx="300" cy="250" rx="104" ry="43" />
+                        <ellipse class="op" cx="300" cy="250" rx="83" ry="34" />
+                        <ellipse class="op" cx="300" cy="250" rx="62" ry="26" />
+                        <circle class="orrery__sun" cx="300" cy="250" r="17" />
+                        <circle class="pl pl--mercury" cx="354" cy="259" r="4" />
+                        <circle class="pl pl--venus" cx="388" cy="281" r="5.5" />
+                        <circle class="pl pl--earth" cx="208" cy="217" r="6" />
+                        <circle class="pl pl--mars" cx="404" cy="322" r="5" />
+                        <circle class="pl pl--jupiter" cx="127" cy="302" r="11" />
+                        <ellipse class="orrery__ring" cx="527" cy="186" rx="19" ry="6" transform="rotate(-24 527 186)" />
+                        <circle class="pl pl--saturn" cx="527" cy="186" r="9" />
+                        <circle class="pl pl--uranus" cx="109" cy="131" r="6.5" />
+                        <circle class="pl pl--neptune" cx="640" cy="345" r="6.5" />
+                        <circle class="pl pl--pluto" cx="200" cy="414" r="3.2" />
+                      </g>
+                      <g class="orrery__stars">
+                        <circle cx="62" cy="64" r="1.2" /><circle cx="152" cy="38" r="1" /><circle cx="502" cy="56" r="1.4" />
+                        <circle cx="556" cy="424" r="1.1" /><circle cx="44" cy="410" r="1.3" /><circle cx="432" cy="462" r="1" />
+                      </g>
+                    </svg>
+                    <canvas class="orrery__canvas" data-orrery-canvas width="960" height="800" aria-hidden="true"></canvas>
+                    <div class="orrery__top">
+                      <span class="orrery__tag"><span class="dot" aria-hidden="true"></span>Orrery<span class="orrery__live"> · live</span></span>
+                      <span class="orrery__hint" data-orrery-hint>Drag to tilt · click a body</span>
+                    </div>
+                    <div class="orrery__readout" id="orrery-readout" aria-live="off">
+                      <span class="orrery__name" data-orrery-name>Sun</span>
+                      <span class="orrery__detail" data-orrery-detail>G2V star · 8 planets and Pluto</span>
+                    </div>
+                  </div>
+                  <figcaption class="orrery__caption" id="orrery-caption">
+                    <span>A live Three.js scene on desktop; this diagram elsewhere. Same planetary data as my <strong>Orrery</strong> project.</span>
+                    <a class="text-link" href="work/orrery">Orrery case study <span aria-hidden="true">→</span></a>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <!-- ------------------------------------------------- GitHub signal -->
+          <section class="signal" aria-label="GitHub snapshot">
+            <div class="wrap signal__inner">
+              <p class="signal__label">On GitHub</p>
+              <dl class="signal__figures">
+                <div>
+                  <dt>Public repos</dt>
+                  <dd data-gh="repos">12</dd>
+                </div>
+                <div>
+                  <dt>Stars</dt>
+                  <dd data-gh="stars">2</dd>
+                </div>
+                <div>
+                  <dt>Followers</dt>
+                  <dd data-gh="followers">2</dd>
+                </div>
+                <div>
+                  <dt>Languages</dt>
+                  <dd data-gh="languages">5</dd>
+                </div>
+                <div class="signal__wide">
+                  <dt>Latest push</dt>
+                  <dd><time datetime="2026-12-25" data-gh="lastPush">Dec 25, 2026</time></dd>
+                </div>
+              </dl>
+              <div class="gh-status signal__status" data-state="snapshot">
+                <p class="gh-status__line">
+                  <span class="gh-dot" data-gh-dot aria-hidden="true"></span>
+                  <span class="gh-spinner" data-gh-spinner aria-hidden="true"></span>
+                  <span data-gh-status>GitHub snapshot · Dec 26, 2026</span>
+                </p>
+                <a class="text-link" href="https://github.com/AayushKumar1028">github.com/AayushKumar1028 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </section>
+
+          <!-- ------------------------------------------------------- work -->
+          <section class="section work" id="work" aria-labelledby="work-title">
+            <div class="wrap section-head" data-reveal>
+              <p class="kicker">Selected work</p>
+              <div class="section-head__row">
+                <h2 id="work-title">Things I built and shipped.</h2>
+                <p class="section-head__note">
+                  Four projects with interactive previews. Dates and figures come from GitHub and each README, checked
+                  December 26, 2026.
+                </p>
+              </div>
+            </div>
+
+            <div class="wrap filters" data-reveal>
+              <div class="filters__group" role="group" aria-label="Filter projects">
+                <button type="button" class="chip" data-filter="all" data-label="all" aria-pressed="true" data-press>All</button>
+                <button type="button" class="chip" data-filter="apps" data-label="app" aria-pressed="false" data-press>Apps</button>
+                <button type="button" class="chip" data-filter="ai" data-label="AI" aria-pressed="false" data-press>AI</button>
+                <button type="button" class="chip" data-filter="sim" data-label="simulation" aria-pressed="false" data-press>Simulation</button>
+                <button type="button" class="chip" data-filter="game" data-label="game" aria-pressed="false" data-press>Game</button>
+                <button type="button" class="chip" data-filter="web" data-label="web" aria-pressed="false" data-press>Web</button>
+              </div>
+              <p class="filters__status" role="status" data-filter-status>Showing all 6 projects</p>
+            </div>
+
+            <div class="wrap work-list" data-work-list data-filter="all">
+              <!-- GramChat -->
+              <article class="work-row" data-work-item data-kinds="apps" data-repo="GramChat" data-layout aria-labelledby="proj-gramchat">
+                <div class="work-row__copy" data-reveal>
+                  <p class="work-row__meta">
+                    <span class="work-row__kind">App</span>
+                    <span>Windows · Android · Linux</span>
+                    <span data-repo-date>Updated Sep 25, 2026</span>
+                  </p>
+                  <h3 id="proj-gramchat">GramChat</h3>
+                  <p class="work-row__lead">
+                    An unofficial Instagram client that keeps the feed, profiles and DMs — with voice and video calls —
+                    and blocks Reels and Explore.
+                  </p>
+                  <p class="work-row__desc">
+                    Built for Windows (WPF + WebView2), Android (Jetpack Compose) and Linux (GTK4 + WebKitGTK); iOS is
+                    planned. Five public releases ship downloadable builds, and the repo includes a Linux
+                    <code>.deb</code> build script. Not affiliated with Instagram or Meta.
+                  </p>
+                  <ul class="tags" aria-label="Built with">
+                    <li>C#</li>
+                    <li>WPF + WebView2</li>
+                    <li>Jetpack Compose</li>
+                    <li>GTK4 + WebKitGTK</li>
+                    <li>WebRTC</li>
+                  </ul>
+                  <div class="work-row__links">
+                    <a class="link-cta" href="work/gramchat">Read the case study <span aria-hidden="true">→</span></a>
+                    <a class="text-link" href="https://github.com/AayushKumar1028/GramChat">Source <span aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="https://github.com/AayushKumar1028/GramChat/releases">Releases <span aria-hidden="true">↗</span></a>
+                  </div>
+                </div>
+                <figure class="work-row__figure" data-reveal data-spring>
+                  <div class="preview" data-preview="gramchat">
+                    <p class="preview__fallback">Interactive GramChat preview · needs JavaScript.</p>
+                  </div>
+                </figure>
+              </article>
+
+              <!-- Proxima-AI -->
+              <article class="work-row work-row--flip" data-work-item data-kinds="ai apps" data-repo="Proxima-AI" data-layout aria-labelledby="proj-proxima">
+                <div class="work-row__copy" data-reveal>
+                  <p class="work-row__meta">
+                    <span class="work-row__kind">AI engine</span>
+                    <span>Self-hosted · v1.5.1</span>
+                    <span data-repo-date>Updated Dec 25, 2026</span>
+                    <span class="work-row__badge" data-latest-badge>Latest push</span>
+                  </p>
+                  <h3 id="proj-proxima">Proxima-AI</h3>
+                  <p class="work-row__lead">
+                    One calm chat for slide decks, study kits, 3D-printable parts, research and website rewrites.
+                  </p>
+                  <p class="work-row__desc">
+                    A FastAPI + Playwright + Ollama backend, an always-live PWA and a Tauri v2 desktop app, reachable over
+                    Tailscale. Web mode needs no API keys: free browser workers answer first, and a local Ollama model
+                    is the fallback. MIT licensed.
+                  </p>
+                  <ul class="tags" aria-label="Built with">
+                    <li>JavaScript</li>
+                    <li>Python</li>
+                    <li>FastAPI</li>
+                    <li>Playwright</li>
+                    <li>Ollama</li>
+                    <li>Tauri v2</li>
+                  </ul>
+                  <div class="work-row__links">
+                    <a class="link-cta" href="work/proxima-ai">Read the case study <span aria-hidden="true">→</span></a>
+                    <a class="text-link" href="https://github.com/AayushKumar1028/Proxima-AI">Source <span aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="https://github.com/AayushKumar1028/Proxima-AI/releases">Releases <span aria-hidden="true">↗</span></a>
+                  </div>
+                </div>
+                <figure class="work-row__figure" data-reveal data-spring>
+                  <div class="preview" data-preview="proxima">
+                    <p class="preview__fallback">Interactive Proxima-AI preview · needs JavaScript.</p>
+                  </div>
+                </figure>
+              </article>
+
+              <!-- Orrery -->
+              <article class="work-row" data-work-item data-kinds="sim" data-repo="Solar-System-Simulator" data-layout aria-labelledby="proj-orrery">
+                <div class="work-row__copy" data-reveal>
+                  <p class="work-row__meta">
+                    <span class="work-row__kind">Simulation</span>
+                    <span>Solar-System-Simulator</span>
+                    <span data-repo-date>Updated Dec 4, 2026</span>
+                  </p>
+                  <h3 id="proj-orrery">Orrery</h3>
+                  <p class="work-row__lead">
+                    A minimalist 2D solar-system simulator in Python: six real planetary systems, Kepler-solved orbits,
+                    and every texture, glow and ring generated in code.
+                  </p>
+                  <p class="work-row__desc">
+                    Solar System, Alpha Centauri, Proxima Centauri, TRAPPIST-1, Kepler-90 and 55 Cancri. Orbits use real
+                    semi-major axes, eccentricities and periods; no image, texture or font files are loaded. Switch
+                    systems with the tabs or keys 1–6.
+                  </p>
+                  <ul class="tags" aria-label="Built with">
+                    <li>Python</li>
+                    <li>pygame-ce</li>
+                  </ul>
+                  <div class="work-row__links">
+                    <a class="link-cta" href="work/orrery">Read the case study <span aria-hidden="true">→</span></a>
+                    <a class="text-link" href="https://github.com/AayushKumar1028/Solar-System-Simulator">Source <span aria-hidden="true">↗</span></a>
+                  </div>
+                </div>
+                <figure class="work-row__figure" data-reveal data-spring>
+                  <div class="preview" data-preview="orrery">
+                    <p class="preview__fallback">Interactive Orrery preview · needs JavaScript.</p>
+                  </div>
+                </figure>
+              </article>
+
+              <!-- First-Person-Shooter -->
+              <article class="work-row work-row--flip" data-work-item data-kinds="game" data-repo="First-Person-Shooter" data-layout aria-labelledby="proj-fps">
+                <div class="work-row__copy" data-reveal>
+                  <p class="work-row__meta">
+                    <span class="work-row__kind">Game</span>
+                    <span>C++17 · SDL2</span>
+                    <span data-repo-date>Updated Sep 16, 2026</span>
+                  </p>
+                  <h3 id="proj-fps">First-Person-Shooter</h3>
+                  <p class="work-row__lead">
+                    A first-person shooter in C++17 and SDL2, in the spirit of Wolfenstein 3D and Doom — with no art,
+                    sound or level files.
+                  </p>
+                  <p class="work-row__desc">
+                    Grid-based levels, a software raycaster, five guns plus a knife, three enemy types, explosive
+                    barrels and a Doom-style status bar. Everything you see and hear is generated in code. Two alpha
+                    releases are published; the README documents Linux, macOS and Windows builds.
+                  </p>
+                  <ul class="tags" aria-label="Built with">
+                    <li>C++17</li>
+                    <li>SDL2</li>
+                    <li>CMake</li>
+                  </ul>
+                  <div class="work-row__links">
+                    <a class="link-cta" href="work/first-person-shooter">Read the case study <span aria-hidden="true">→</span></a>
+                    <a class="text-link" href="https://github.com/AayushKumar1028/First-Person-Shooter">Source <span aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="https://github.com/AayushKumar1028/First-Person-Shooter/releases">Releases <span aria-hidden="true">↗</span></a>
+                  </div>
+                </div>
+                <figure class="work-row__figure" data-reveal data-spring>
+                  <div class="preview" data-preview="fps">
+                    <p class="preview__fallback">Interactive First-Person-Shooter preview · needs JavaScript.</p>
+                  </div>
+                </figure>
+              </article>
+
+              <!-- More work: EGG//DROP and Snackbook Pro -->
+              <div class="more-work">
+                <h3 class="more-work__title" data-reveal>More work</h3>
+                <div class="more-grid">
+                  <article class="more-item more-item--media" data-work-item data-kinds="web" data-repo="Tech-Website" data-layout aria-labelledby="proj-eggdrop">
+                    <div class="more-item__media" data-reveal>
+                      <figure>
+                        <img
+                          src="static/work/eggdrop-01.jpg"
+                          width="1536"
+                          height="2048"
+                          loading="lazy"
+                          decoding="async"
+                          alt="A paper-cup egg-drop capsule held together with tape on a workshop table."
+                        />
+                      </figure>
+                      <figure>
+                        <img
+                          src="static/work/eggdrop-03.jpg"
+                          width="1536"
+                          height="2048"
+                          loading="lazy"
+                          decoding="async"
+                          alt="A hand holding the finished paper-cup egg-drop capsule from below."
+                        />
+                      </figure>
+                      <p class="more-item__caption">Build photos from the project log.</p>
+                    </div>
+                    <div class="more-item__copy" data-reveal>
+                      <p class="work-row__meta">
+                        <span class="work-row__kind">Web</span>
+                        <span>Tech-Website · with Kunj</span>
+                        <span data-repo-date>Updated Sep 24, 2026</span>
+                      </p>
+                      <h4 id="proj-eggdrop">EGG//DROP</h4>
+                      <p class="work-row__lead">
+                        A static site that rebuilds a 16-slide school SPICE design review of the Egg Drop Challenge as a
+                        six-page engineering log.
+                      </p>
+                      <p class="work-row__desc">
+                        Includes a live impact-force calculator (F = Δp / Δt) and a canvas drop simulator. Both run in
+                        the browser with no framework or runtime; the whole site is six static pages.
+                      </p>
+                      <ul class="tags" aria-label="Built with">
+                        <li>HTML5</li>
+                        <li>Tailwind CSS</li>
+                        <li>JavaScript</li>
+                        <li>Canvas</li>
+                      </ul>
+                      <div class="work-row__links">
+                        <a class="text-link" href="https://github.com/AayushKumar1028/Tech-Website">Source <span aria-hidden="true">↗</span></a>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="more-item" data-work-item data-kinds="web" data-repo="Business-Website" data-layout aria-labelledby="proj-snackbook">
+                    <div class="more-item__copy" data-reveal>
+                      <p class="work-row__meta">
+                        <span class="work-row__kind">Web</span>
+                        <span>Business-Website</span>
+                        <span data-repo-date>Updated Sep 21, 2026</span>
+                      </p>
+                      <h4 id="proj-snackbook">Snackbook Pro</h4>
+                      <p class="work-row__lead">
+                        A three-page product site for a fictional laptop — Snackbook Pro by Guava Devices — built for a
+                        high-school business course.
+                      </p>
+                      <p class="work-row__desc">
+                        A dark, scroll-driven page with no frameworks or dependencies. Overview, specs and legal pages
+                        read and navigate without JavaScript.
+                      </p>
+                      <ul class="tags" aria-label="Built with">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                      </ul>
+                      <div class="work-row__links">
+                        <a class="text-link" href="https://github.com/AayushKumar1028/Business-Website">Source <span aria-hidden="true">↗</span></a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <div class="wrap repos" data-reveal>
+              <div class="repos__head">
+                <h3>More repositories</h3>
+                <a class="text-link" href="https://github.com/AayushKumar1028?tab=repositories">All 12 on GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+              <ul class="repos__list">
+                <li>
+                  <div class="repos__name">
+                    <a href="https://github.com/AayushKumar1028/English-Semester-Final-Website">English-Semester-Final-Website</a>
+                    <span class="repos__meta">HTML · Archived</span>
+                  </div>
+                  <p>
+                    My English class portfolio for the semester: four pages on growth, impact and skills, built with
+                    static HTML and one stylesheet.
+                    <a class="text-link" href="https://2026-projects.vercel.app">Live site <span aria-hidden="true">↗</span></a>
+                  </p>
+                </li>
+                <li>
+                  <div class="repos__name">
+                    <a href="https://github.com/AayushKumar1028/Portfolio">Portfolio</a>
+                    <span class="repos__meta">JavaScript</span>
+                  </div>
+                  <p>The previous version of this site: a three-page, terminal-themed portfolio with a live GitHub feed.</p>
+                </li>
+                <li>
+                  <div class="repos__name">
+                    <a href="https://github.com/AayushKumar1028/Microscope-Flyer">Microscope-Flyer</a>
+                    <span class="repos__meta">HTML</span>
+                  </div>
+                  <p>An HTML project, last updated December 2, 2026.</p>
+                </li>
+                <li>
+                  <div class="repos__name">
+                    <a href="https://github.com/AayushKumar1028/Microscope-Explosion-Diagram">Microscope-Explosion-Diagram</a>
+                    <span class="repos__meta">Empty</span>
+                  </div>
+                  <p>
+                    An empty repository — nothing is published yet. Its description says the program explains how
+                    microscope parts work together from user input.
+                  </p>
+                </li>
+                <li>
+                  <div class="repos__name">
+                    <a href="https://github.com/AayushKumar1028/frc-website-3560-dev">frc-website-3560-dev</a>
+                    <span class="repos__meta">Fork</span>
+                  </div>
+                  <p>A fork of the FRC Team 3560 website repository, created November 5, 2026.</p>
+                </li>
+              </ul>
+              <p class="source-note">Project facts: GitHub REST API and repository READMEs, checked December 26, 2026.</p>
+            </div>
+          </section>
+
+          <!-- ------------------------------------------------------ about -->
+          <section class="section about" id="about" aria-labelledby="about-title">
+            <div class="wrap about__grid">
+              <div class="about__intro" data-reveal>
+                <p class="kicker">About</p>
+                <h2 id="about-title">I started because I wanted a game that didn’t exist yet.</h2>
+                <p class="about__lead">That turned into apps, websites and tools I build to see something finally work.</p>
+              </div>
+              <div class="about__body">
+                <p data-reveal>
+                  Most of what I know came from breaking things, reading other people’s code, and rewriting mine better
+                  the second time — which is why everything lives on GitHub, first versions included.
+                </p>
+                <p data-reveal>
+                  I care about details people feel: pages that load fast, controls that work from a keyboard, and
+                  nothing standing between you and the content. Right now I’m learning AI and machine learning, and
+                  building Proxima-AI and WPI-Lib for robotics.
+                </p>
+                <dl class="now" data-reveal>
+                  <div>
+                    <dt>Building</dt>
+                    <dd>Proxima-AI, a self-hosted AI productivity engine</dd>
+                  </div>
+                  <div>
+                    <dt>Learning</dt>
+                    <dd>AI and machine learning, and WPI-Lib for robotics</dd>
+                  </div>
+                  <div>
+                    <dt>Studying</dt>
+                    <dd>High school in Brampton, Ontario</dd>
+                  </div>
+                </dl>
+                <p class="source-note" data-reveal>Sources: GitHub profile and repository READMEs, checked December 2026.</p>
+              </div>
+            </div>
+
+            <div class="wrap ledger" aria-labelledby="experience-title">
+              <h3 class="ledger__title" id="experience-title" data-reveal>Where I’ve learned it</h3>
+              <ol class="ledger__list">
+                <li class="ledger__row" data-reveal>
+                  <p class="ledger__meta">Robotics · Leadership<br />Brampton, Ontario</p>
+                  <div class="ledger__body">
+                    <h4>Programming Lead <span>FRC Team 3560 MechaWolves</span></h4>
+                    <p>
+                      I lead the programming for my high school’s FIRST Robotics Competition team — the role listed on my
+                      GitHub profile.
+                    </p>
+                  </div>
+                </li>
+                <li class="ledger__row" data-reveal>
+                  <p class="ledger__meta">Self-directed · Open source<br />GitHub since April 2023</p>
+                  <div class="ledger__body">
+                    <h4>Independent developer</h4>
+                    <p>
+                      I design, build and publish apps, websites, games and AI tools, and keep the work public from the
+                      first version onward. That is 12 public repositories across 5 languages,
+                      with releases for GramChat (Windows and Android, plus a Linux build script), Proxima-AI (v1.5.1)
+                      and First-Person-Shooter (alpha builds; the README documents Linux, macOS and Windows builds).
+                    </p>
+                  </div>
+                </li>
+                <li class="ledger__row" data-reveal>
+                  <p class="ledger__meta">Education<br />Brampton, Ontario</p>
+                  <div class="ledger__body">
+                    <h4>Student</h4>
+                    <p>
+                      Coursework includes a web design assignment (the Snackbook Pro product site) and a semester
+                      portfolio for English, both built and published as static websites.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </section>
+
+          <!-- ------------------------------------------------------ stack -->
+          <section class="section stack" id="stack" aria-labelledby="stack-title">
+            <div class="wrap">
+              <div class="section-head" data-reveal>
+                <p class="kicker">Stack</p>
+                <div class="section-head__row">
+                  <h2 id="stack-title">What I build with.</h2>
+                  <p class="section-head__note">
+                    Every tool below appears in a public repository or on my GitHub profile. No ratings or scores — the
+                    projects are the evidence.
+                  </p>
+                </div>
+              </div>
+
+              <div class="stack__grid">
+                <div class="stack__col" data-reveal>
+                  <h3>Languages</h3>
+                  <ul>
+                    <li>C#</li>
+                    <li>C++</li>
+                    <li>Python</li>
+                    <li>JavaScript</li>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                  </ul>
+                  <p>Used across GramChat, First-Person-Shooter, Orrery, school websites and earlier versions of this site.</p>
+                </div>
+                <div class="stack__col" data-reveal>
+                  <h3>Frameworks &amp; platforms</h3>
+                  <ul class="stack__list--two">
+                    <li>Tailwind CSS</li>
+                    <li>FastAPI</li>
+                    <li>Playwright</li>
+                    <li>Ollama</li>
+                    <li>Tauri v2</li>
+                    <li>WPF + WebView2</li>
+                    <li>Jetpack Compose</li>
+                    <li>GTK4 + WebKitGTK</li>
+                    <li>SDL2</li>
+                    <li>pygame-ce</li>
+                  </ul>
+                  <p>From Proxima-AI (FastAPI, Playwright, Ollama, Tauri), GramChat (WPF, Compose, GTK), First-Person-Shooter (SDL2) and Orrery (pygame-ce).</p>
+                </div>
+                <div class="stack__col" data-reveal>
+                  <h3>Workflow</h3>
+                  <ul>
+                    <li>Git &amp; GitHub</li>
+                    <li>VS Code</li>
+                    <li>Visual Studio</li>
+                    <li>Responsive web design</li>
+                    <li>Keyboard accessibility</li>
+                    <li>Static-first websites</li>
+                  </ul>
+                  <p>Pages that load fast, controls that work with a keyboard, and no trackers between the reader and the content.</p>
+                </div>
+              </div>
+
+              <div class="langs" data-reveal>
+                <div class="langs__head">
+                  <h3>Languages by public repository</h3>
+                  <p>
+                    Primary languages across 11 public repositories, excluding the profile README. Two repositories have
+                    none: one is empty and one is a fork.
+                  </p>
+                </div>
+                <div
+                  class="langs__bar"
+                  role="img"
+                  aria-label="HTML 36 percent, JavaScript 18 percent, Python 9 percent, C# 9 percent, C++ 9 percent, no primary language 18 percent"
+                >
+                  <span class="langs__seg langs__seg--html">HTML <b>36%</b></span>
+                  <span class="langs__seg langs__seg--js">JS <b>18%</b></span>
+                  <span class="langs__seg langs__seg--py">Python <b>9%</b></span>
+                  <span class="langs__seg langs__seg--cs">C# <b>9%</b></span>
+                  <span class="langs__seg langs__seg--cpp">C++ <b>9%</b></span>
+                  <span class="langs__seg langs__seg--none">None <b>18%</b></span>
+                </div>
+                <ul class="langs__key">
+                  <li><span class="swatch swatch--html"></span>HTML <b>36%</b> · 4 repos</li>
+                  <li><span class="swatch swatch--js"></span>JavaScript <b>18%</b> · 2 repos</li>
+                  <li><span class="swatch swatch--py"></span>Python <b>9%</b> · 1 repo</li>
+                  <li><span class="swatch swatch--cs"></span>C# <b>9%</b> · 1 repo</li>
+                  <li><span class="swatch swatch--cpp"></span>C++ <b>9%</b> · 1 repo</li>
+                  <li><span class="swatch swatch--none"></span>No primary language <b>18%</b> · 2 repos</li>
+                </ul>
+                <p class="langs__foot">GitHub data from December 2026.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ---------------------------------------------------- contact -->
+          <section class="contact" id="contact" aria-labelledby="contact-title">
+            <div class="wrap contact__grid">
+              <div class="contact__copy" data-reveal>
+                <p class="kicker kicker--ink">Contact</p>
+                <h2 id="contact-title">Got something worth building?</h2>
+                <p class="contact__lead">
+                  I’m up for a project, a question about my code, or advice from someone who has been at this longer
+                  than I have. Email is the fastest way to reach me.
+                </p>
+                <p class="contact__email">
+                  <a href="mailto:kumarkids.aayush@gmail.com">kumarkids.aayush@gmail.com</a>
+                </p>
+                <div class="contact__actions">
+                  <button type="button" class="btn btn--ink" data-copy-email data-press>
+                    <span data-copy-label>Copy email</span>
+                    <span class="copy-check" data-copy-check aria-hidden="true"></span>
+                  </button>
+                  <a class="btn btn--ink-line" href="https://github.com/AayushKumar1028" data-press>github.com/AayushKumar1028 <span aria-hidden="true">↗</span></a>
+                </div>
+                <p class="copy-status" role="status" data-copy-status></p>
+              </div>
+
+              <div class="contact__form" data-reveal>
+                <h3>Send a message</h3>
+                <p class="contact__hint">
+                  This form has no server. It opens a pre-filled email draft in your own mail app — nothing is sent
+                  from this page.
+                </p>
+                <form class="form" data-contact-form>
+                  <div class="form__row">
+                    <div class="field">
+                      <label for="cf-name">Your name</label>
+                      <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="e.g. Jordan Lee" />
+                    </div>
+                    <div class="field">
+                      <label for="cf-email">Your email</label>
+                      <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="cf-message">Message</label>
+                    <textarea id="cf-message" name="message" rows="4" required placeholder="What would you like to build or ask?"></textarea>
+                  </div>
+                  <div class="form__foot">
+                    <button type="submit" class="btn btn--accent" data-press>Open email draft</button>
+                    <p class="form__status" role="status" data-contact-status></p>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <footer class="site-footer">
+          <div class="wrap">
+            <div class="site-footer__top">
+              <div class="site-footer__brand">
+                <span class="brand__mark" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" focusable="false">
+                    <circle cx="16" cy="16" r="7.4" fill="none" stroke="currentColor" stroke-width="2" />
+                    <ellipse cx="16" cy="16" rx="13" ry="5" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(-28 16 16)" />
+                    <circle cx="16" cy="16" r="2.6" fill="currentColor" />
+                    <circle class="mark__accent" cx="25.4" cy="6.8" r="2.3" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="site-footer__name">Aayush Kumar</p>
+                  <p class="site-footer__tag">Developer · Brampton, Canada</p>
+                </div>
+              </div>
+              <nav aria-label="Footer">
+                <ul class="site-footer__links">
+                  <li><a href="#work">Work</a></li>
+                  <li><a href="#about">About</a></li>
+                  <li><a href="#stack">Stack</a></li>
+                  <li><a href="#contact">Contact</a></li>
+                  <li><a href="https://github.com/AayushKumar1028">GitHub <span aria-hidden="true">↗</span></a></li>
+                  <li><a href="mailto:kumarkids.aayush@gmail.com">Email</a></li>
+                </ul>
+              </nav>
+            </div>
+
+            <details class="colophon">
+              <summary>About this site</summary>
+              <div class="colophon__body">
+                <p>
+                  Hand-written HTML, one stylesheet and small vanilla ES modules. Motion is an optional, lazy layer:
+                  Three.js runs the hero orrery, GSAP + ScrollTrigger handles reveals and parallax, Motion powers hover
+                  springs and the filter layout transitions, Lenis smooths wheel scrolling and Barba.js transitions
+                  between case studies. Each loads on demand, only on devices that can use it, and every effect has a
+                  static fallback. Space Grotesk and JetBrains Mono are self-hosted; no trackers, no analytics, no
+                  third-party scripts.
+                </p>
+                <p>
+                  The GitHub figures and project dates come from the public GitHub API, read in your browser and cached
+                  for five minutes. If GitHub cannot be reached, the page keeps its built-in snapshot from December 26,
+                  2026.
+                </p>
+              </div>
+            </details>
+
+            <div class="site-footer__bottom">
+              <p>© <span data-year>2026</span> Aayush Kumar · Brampton, Canada</p>
+              <p>Hand-written HTML, CSS and JavaScript · No frameworks</p>
+              <a class="back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
 
     <script type="module" src="src/app.js"></script>
   </body>

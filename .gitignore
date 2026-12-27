@@ -15,5 +15,9 @@ portfolio-upload.zip
 .vscode/
 *.swp
 
+# scratch notes, generators and local screenshots
+.scratch/
+capture/
+
 # Codebuff local state
 .freebuff/
